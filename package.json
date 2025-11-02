@@ -4,13 +4,18 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "dev": "nodemon index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon index.js"
+    "makemigrations": "sequelize-cli migration:generate",
+    "migrate": "sequelize-cli db:migrate",
+    "migrate:undo": "sequelize-cli db:migrate:undo",
+    "migrate:undo:all": "sequelize-cli db:migrate:undo:all"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "axios": "^1.13.1",
     "bcrypt": "^6.0.0",
     "cors": "^2.8.5",
     "dotenv": "^17.2.1",
@@ -19,6 +24,7 @@
     "mysql2": "^3.14.1",
     "nodemailer": "^7.0.5",
     "nodemon": "^3.1.10",
+    "react-router-dom": "^7.9.5",
     "sequelize": "^6.37.7"
   },
   "devDependencies": {

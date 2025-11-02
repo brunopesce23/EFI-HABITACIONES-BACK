@@ -1,31 +1,44 @@
 'use strict';
-const {
-  Model
-} = require('sequelize');
+const { Model } = require('sequelize');
+
 module.exports = (sequelize, DataTypes) => {
   class Usuario extends Model {
-    /**
-     * Helper method for defining associations.
-     * This method is not a part of Sequelize lifecycle.
-     * The `models/index` file will call this method automatically.
-     */
     static associate(models) {
-      Usuario.hasMany(models.Venta, { foreignKey: 'usuarioId' })
+      Usuario.hasMany(models.Venta, { foreignKey: 'usuarioId' });
+      Usuario.hasOne(models.Cliente, { foreignKey: 'id_usuario', as: 'cliente' });
     }
   }
+
   Usuario.init({
-    nombre: DataTypes.STRING,
-    email: DataTypes.STRING,
+    nombre: {
+      type: DataTypes.STRING,
+      allowNull: false
+    },
+    email: {
+      type: DataTypes.STRING,
+      allowNull: false,
+      unique: true,
+      validate: { isEmail: true }
+    },
     edad: DataTypes.INTEGER,
-    password: DataTypes.STRING,
+    password: {
+      type: DataTypes.STRING,
+      allowNull: false
+    },
     rol: {
-      type: DataTypes.ENUM('admin', 'moderador', 'cliente'),
+      type: DataTypes.ENUM('admin', 'empleado', 'cliente'),
       allowNull: false,
       defaultValue: 'cliente'
+    },
+    is_active: {
+      type: DataTypes.BOOLEAN,
+      allowNull: false,
+      defaultValue: true
     }
   }, {
     sequelize,
     modelName: 'Usuario',
   });
+
   return Usuario;
 };
